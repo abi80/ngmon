@@ -1,0 +1,22 @@
+[project]
+name = "ngmon"
+version = "0.1.0"
+description = "A Netgear Switch Poller"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi>=0.165.0",
+    "gunicorn>=27.0.1",
+    "prometheus-client>=0.26.0",
+    "py-netgear-plus>=0.7.0",
+    "pydantic>=2.14.4",
+    "pyyaml>=6.0.4",
+    "uvicorn-worker>=0.4.0",
+]
+
+[project.scripts]
+ngmon = "ngmon:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"

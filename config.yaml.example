@@ -1,0 +1,7 @@
+switches:
+  - id: "1"
+    name: "Netgear GS308EP"
+    ip_address: "192.168.1.1"
+    password: "XXXXXXX"
+    model: "GS308EP"
+    ports: 8
