@@ -44,3 +44,19 @@ uv run gunicorn --worker-class uvicorn_worker.UvicornWorker --bind 127.0.0.1:800
 
 Gunicorn listens on `127.0.0.1:8000`. Visit <http://127.0.0.1:8000/> for the status message or <http://127.0.0.1:8000/metrics> to poll the configured switches and view Prometheus metrics. 
 Each request to `/metrics` triggers a fresh poll.
+
+## Run with Docker
+
+Build the image from the project root:
+
+```bash
+docker build -t ngmon .
+```
+
+Run it with your local `config.yaml` mounted into the container:
+
+```bash
+docker run --rm -p 8000:8000 \
+  -v "$PWD/config.yaml:/app/config.yaml:ro" \
+  ngmon
+```
